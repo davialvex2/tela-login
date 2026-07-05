@@ -21,12 +21,17 @@ document.getElementById("loginForm").addEventListener("submit", async function(e
             const data = await response.json();
             message.style.color = "green";
             message.innerText = "Login realizado com sucesso!";
+
             
             // Salvar token se existir
-            localStorage.setItem("token", data.token);
+            localStorage.setItem("token", data.token.trim());
+            localStorage.setItem("idUsuario", data.idUsuario);
+            const idd = localStorage.getItem("idUsuario");
+            
+            
 
             // Redirecionar para outra página
-            window.location.href = "home.html";
+            window.location.href = "inicio.html";
         } else {
             message.style.color = "red";
             message.innerText = "Email ou senha inválidos.";

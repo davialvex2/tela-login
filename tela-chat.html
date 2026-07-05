@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chat App</title>
+    <link rel="stylesheet" href="chat.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+
+
+    <div class="chat-container">
+        <!-- Cabeçalho -->
+        <header class="chat-header">
+            <div class="header-left">
+                <button class="back-button" onclick="voltar()">
+                    <i class="fas fa-arrow-left"></i>
+                </button>
+
+                <div class="user-info">
+                    <h2>CÓDIGO DA SALA: <span id="codigoSala"></span> </h2>
+                    <p>compartilhe o codigo para amigos</p>
+                </div>
+            </div>
+
+          
+        </header>
+
+        <!-- Mensagens -->
+        <main class="chat-messages" id="chat">
+            
+        </main>
+
+        <!-- Campo de envio -->
+        <footer class="chat-input-area">
+            <input id = "mensagem" type="text" placeholder="Digite uma mensagem...">
+            <button class="send-button" onclick="enviar()">
+                <i class="fas fa-paper-plane"></i>
+            </button>
+        </footer>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/sockjs-client@1/dist/sockjs.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/stompjs@2.3.3/lib/stomp.min.js"></script>
+
+<script src="tela-chat.js"></script>
+
+</body>
+
+</html>
+

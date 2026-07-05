@@ -29,9 +29,10 @@ document.getElementById("registroForm").addEventListener("submit", async functio
                 window.location.href = "index.html";
             }, 2000);
         } else {
-            const erro = await response.text();
-            message.style.color = "red";
-            message.innerText = erro || "Erro ao cadastrar.";
+            const erro = await response.json();
+            console.log(erro.mensagem)
+            alert(erro.mensagem);
+            return;
         }
 
     } catch (error) {

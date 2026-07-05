@@ -1,14 +1,96 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Tela de Incio</title>
+    <title>Chat WebSocket por Sala</title>
 </head>
 <body>
-    
-    <p1>
-        Login realizado com sucesso
-    </p1>
+
+    <h2>Chat por Sala</h2>
+
+    <input id="sala" placeholder="Código da sala">
+    <button onclick="conectar()">Conectar</button>
+
+    <br><br>
+
+    <input id="mensagem" placeholder="Digite sua mensagem">
+    <button onclick="enviar()">Enviar</button>
+
+    <ul id="chat"></ul>
+
+    <script src="https://cdn.jsdelivr.net/npm/sockjs-client@1/dist/sockjs.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/stompjs/lib/stomp.min.js"></script>
+
+    <script>
+        let stompClient = null;
+        let salaAtual = null;
+
+        function conectar() {
+            const token = localStorage.getItem("token");
+            salaAtual = document.getElementById("sala").value.trim();
+
+            if (!salaAtual) {
+                alert("Informe uma sala.");
+                return;
+            }
+
+            const socket = new SockJS("http://localhost:8080/chat");
+            stompClient = Stomp.over(socket);
+
+            stompClient.connect(
+                {
+                    Authorization: token
+                },
+                function(frame) {
+                    console.log("Conectado:", frame);
+
+                    stompClient.subscribe(
+                        `/topico/chat.enviar/${salaAtual}`,
+                        function(response) {
+                            const mensagem = JSON.parse(response.body);
+
+                            const li = document.createElement("li");
+                            li.textContent =
+                                `${mensagem.autor}: ${mensagem.conteudo}`;
+
+                            document
+                                .getElementById("chat")
+                                .appendChild(li);
+                        }
+                    );
+
+                    console.log(`Inscrito na sala: ${salaAtual}`);
+                },
+                function(error) {
+                    console.error("Erro na conexão:", error);
+                }
+            );
+        }
+
+        function enviar() {
+            if (!stompClient || !stompClient.connected) {
+                alert("Conecte-se primeiro.");
+                return;
+            }
+
+            const conteudo =
+                document.getElementById("mensagem").value.trim();
+
+            if (!conteudo) {
+                return;
+            }
+
+            stompClient.send(
+                `/app/mensagem/${salaAtual}`,
+                {},
+                JSON.stringify({
+                    conteudo: conteudo
+                })
+            );
+
+            document.getElementById("mensagem").value = "";
+        }
+    </script>
+
 </body>
 </html>
